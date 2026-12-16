@@ -1,6 +1,6 @@
 [project]
 name = "warehouse-delivery"
-version = "0.1.0"
+version = "0.6.1"
 description = "Delivers Flagsmith experiment events from Kafka to customers' own data warehouses"
 requires-python = ">=3.14, <3.15"
 dependencies = [
