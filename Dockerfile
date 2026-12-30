@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1.7
 
-FROM python:3.14-slim AS builder
+FROM cgr.dev/chainguard/wolfi-base:latest AS builder
+
+RUN apk add --no-cache python-3.14
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /usr/local/bin/uv
 
@@ -15,10 +17,11 @@ COPY warehouse_delivery ./warehouse_delivery
 RUN uv sync --frozen --no-dev --no-editable
 
 # Runtime stage. confluent-kafka wheels bundle librdkafka with SSL and SCRAM,
-# so nothing beyond the interpreter is needed.
-FROM python:3.14-slim
+# so only the interpreter and the C++ runtime are needed.
+FROM cgr.dev/chainguard/wolfi-base:latest
 
-RUN useradd --create-home --uid 10001 app
+RUN apk add --no-cache ca-certificates-bundle libgcc libstdc++ python-3.14 \
+  && adduser -D -u 10001 app
 WORKDIR /app
 
 COPY --from=builder /app/.venv /app/.venv
