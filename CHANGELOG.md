@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/Flagsmith/warehouse-delivery/compare/v0.6.1...v0.6.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* Switch image to Wolfi to clear util-linux CVEs ([#34](https://github.com/Flagsmith/warehouse-delivery/issues/34)) ([d80ba38](https://github.com/Flagsmith/warehouse-delivery/commit/d80ba3883ad04811c4151145e96a23e94356d5de))
+
 ## [0.6.1](https://github.com/Flagsmith/warehouse-delivery/compare/v0.6.0...v0.6.1) (2026-12-16)
 
 
